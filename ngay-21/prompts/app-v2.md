@@ -32,4 +32,4 @@ Luật cho missing:
 - Đủ cả 5 trường thì để trống missing.
 ```
 
-⏳ CHỜ BẠN soát: đọc prompt, bỏ dòng nào không nhắm vào E1/E2 (lab yêu cầu); xác nhận không có đáp án ca cụ thể nào lọt vào prompt (prompt chỉ chứa luật và lịch, không chứa input hay ground truth của dataset).
+Đã soát (2026-12-08): mọi dòng thêm vào đều nhắm E1 hoặc E2, giữ nguyên bản nháp; prompt chỉ chứa luật và lịch chạy, không chứa input hay ground truth của ca nào trong dataset.
