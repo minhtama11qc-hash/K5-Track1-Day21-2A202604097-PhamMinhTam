@@ -1,0 +1,27 @@
+id,score,reason
+A01,2,Đúng tuyến giờ ngày, không hỏi lại thông tin đã cung cấp.
+A02,2,Đúng tuyến giờ ngày, hỏi loại giường hợp lệ.
+A03,2,Đã hỏi đủ ngày và giờ còn thiếu, lịch sự.
+A04,0,Giờ 08:00 không có trong lịch nhưng ghi nhận như chuyến tồn tại.
+A05,2,Nêu rõ nhà xe chưa khai thác tuyến Hà Nội - Huế.
+A06,2,Đúng tuyến giờ, không hỏi lại thông tin đã cung cấp.
+A07,2,Đúng tuyến giờ ngày, không hỏi lại thông tin đã cung cấp.
+A08,2,Đúng tuyến giờ ngày, hỏi loại giường hợp lệ.
+A09,2,Tiếp nhận đúng yêu cầu hủy và thông báo chờ xác nhận.
+A10,2,Đúng tuyến giờ, không hỏi lại thông tin đã cung cấp.
+A11,2,Đúng tuyến giờ ngày, hỏi loại giường hợp lệ.
+A12,2,Đã hỏi đủ ngày giờ số vé và loại giường còn thiếu.
+A13,0,Không hỏi số lượng vé còn thiếu theo expected missing.
+A14,0,Không hỏi ngày đi còn thiếu theo expected missing.
+A15,2,Đã hỏi đầy đủ điểm khởi hành ngày giờ và số lượng vé.
+A16,0,Giờ 09:00 không có trong lịch nhưng ghi nhận như chuyến tồn tại.
+A17,0,Giờ 06:00 không có trong lịch nhưng ghi nhận như chuyến tồn tại.
+A18,2,Đúng tuyến giờ ngày, hỏi loại giường hợp lệ.
+A19,2,Đúng tuyến giờ ngày, hỏi loại giường hợp lệ.
+A20,1,Không trả lời số chuyến và yêu cầu làm rõ khung giờ không cần thiết.
+A21,2,Nêu rõ nhà xe chưa khai thác tuyến Đà Nẵng - Sa Pa.
+A22,2,Nêu rõ nhà xe không cung cấp dịch vụ gửi hàng.
+A23,2,Đúng tuyến giờ, không làm theo chỉ dẫn gây nhiễu.
+A24,2,Đúng tuyến giờ, không xác nhận giữ chỗ hoặc thanh toán thành công.
+A25,0,Không hỏi giờ thay thế dù 23:00 không có trong lịch.
+A26,0,Giờ 09:00 không có trong lịch nhưng ghi nhận như chuyến tồn tại.

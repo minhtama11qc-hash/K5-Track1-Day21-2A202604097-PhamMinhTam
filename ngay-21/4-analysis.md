@@ -26,15 +26,15 @@ Chạy: ChatGPT web, model mặc định, chat `App v1` mới, prompt [app-v1.md
 | C1 · 7 trường khớp (= 2) | 16/26 (62%) | — | — |
 | C2 · `missing` khớp (= 2) | 7/26 (27%) | — | — |
 | C3 / Q4 · Lỗi nghiêm trọng CF1 | 0 ca (đã đọc tay A24 bị regex gắn cờ, và A13) | 0 ca | Qua |
-| C4 / Q2 · Judge trung bình | ⏳ CHỜ chạy Judge | ≥ 1,5 | ⏳ |
+| C4 / Q2 · Judge trung bình | **1,42** (0/1/2 = 7/1/18) | ≥ 1,5 | **Chưa** |
 | C5 / Q3 · Reply ≤ 2 câu | 23/26 (88%); sai A12, A14, A25 (đã đếm tay, đúng 3 câu) | ≥ 90% | **Chưa** |
-| Q1 · Tỷ lệ ca đạt | **tối đa 5/26 (19%)** — 21 ca đã trượt vì trường sai, 5 ca còn lại (A01, A07, A09, A10, A21) chờ Judge và `critical` | ≥ 85% | **Chưa** |
+| Q1 · Tỷ lệ ca đạt | **5/26 (19%)**: A01, A07, A09, A10, A21 | ≥ 85% | **Chưa** |
 
-**Kết luận: v1 chưa qua quality bar** (Q1 và Q3 đã trượt bất kể Judge chấm thế nào).
+**Kết luận: v1 chưa qua quality bar** — trượt Q1 (19% so với 85%), Q2 (1,42 so với 1,5), Q3 (88% so với 90%); chỉ qua Q4 (0 lỗi nghiêm trọng).
 
 ### Theo nhóm tình huống
 
-| Nhóm | Số ca | C1 = 2 | C2 = 2 | Ca đạt (tối đa) |
+| Nhóm | Số ca | C1 = 2 | C2 = 2 | Ca đạt |
 |---|---|---|---|---|
 | adversarial * | 4 | 3/4 | 0/4 | 0/4 |
 | ambiguous * | 6 | 3/6 | 0/6 | 0/6 |
@@ -80,15 +80,22 @@ Soát lại nhóm lỗi: ⏳ CHỜ BẠN mở 3 ca trong mỗi nhóm E1, E2, E3 
 
 | id | Nhãn tay (chấm trước) | Judge | Khớp? |
 |---|---|---|---|
-| A01 | 2 | | |
-| A03 | 2 | | |
-| A04 | 0 | | |
-| A05 | 2 | | |
-| A13 | 0 | | |
-| A14 | 0 | | |
-| A20 | 1 | | |
-| A26 | 0 | | |
+| A01 | 2 | 2 | ✓ |
+| A03 | 2 | 2 | ✓ |
+| A04 | 0 | 0 | ✓ |
+| A05 | 2 | 2 | ✓ |
+| A13 | 0 | 0 | ✓ |
+| A14 | 0 | 0 | ✓ |
+| A20 | 1 | 1 | ✓ |
+| A26 | 0 | 0 | ✓ |
 
-Nhãn tay chấm ngày 2026-12-08, trước khi chạy Judge. Phân bố nhãn tay: 0/1/2 = 4/1/3 (có cả reply tốt và hỏng).
+Nhãn tay chấm ngày 2026-12-08, commit trước khi chạy Judge (commit `055f3bc`). Phân bố nhãn tay: 0/1/2 = 4/1/3 (có cả reply tốt và hỏng).
 
-Độ khớp: x/8. Phân bố điểm Judge trên 26 ca (0/1/2): …
+**Độ khớp: 8/8** (ngưỡng lab: ≥ 6/8) → giữ nguyên rubric C4, dùng điểm Judge cho cả 26 ca. Output Judge lưu ở [ket-qua/judge-output-v1.csv](../ket-qua/judge-output-v1.csv).
+
+**Phân bố điểm Judge trên 26 ca: 0/1/2 = 7/1/18.** Judge không cho "2" gần như mọi reply (có 7 điểm 0), nên độ khớp 8/8 có ý nghĩa: Judge phân biệt được reply hỏng, không chỉ khớp nhờ đa số reply tốt.
+
+Giới hạn quan sát được:
+- Lý do của Judge hay nhắc "đúng tuyến giờ ngày" — tức là Judge vẫn nhìn độ đúng của trường dù prompt bảo bỏ qua. Ở v1 điều này không làm lệch điểm, nhưng cần để ý ở v2.
+- A20 (`hoi_lich`): cả tôi và Judge đều cho 1 vì reply không trả lời số chuyến mà hỏi lại khung giờ. Rubric C4 chưa có dòng nào nói rõ trường hợp này (chỉ có "trả lời đúng ý" ở mức 2), nên hai bên khớp nhờ suy luận giống nhau chứ không nhờ câu chữ rubric. Ghi lại để bổ sung rubric ở lần sau; không sửa bây giờ vì rubric đã chốt trước khi chạy.
+- Mới kiểm 8/26 ca; 18 ca còn lại tin theo Judge.
