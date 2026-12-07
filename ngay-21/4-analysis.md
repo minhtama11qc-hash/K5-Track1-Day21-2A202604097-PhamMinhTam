@@ -76,7 +76,7 @@ Soát lại nhóm lỗi: ⏳ CHỜ BẠN mở 3 ca trong mỗi nhóm E1, E2, E3 
 
 **Kiểm tay công thức** — ⏳ CHỜ BẠN: mở `ket-qua/v1.csv`, so 5 dòng A01, A04, A13, A20, A22 với `2-dataset.csv`, xác nhận các cột `ok_*` chấm đúng.
 
-**Kiểm Judge** — ⏳ CHỜ BẠN:
+**Kiểm Judge:**
 
 | id | Nhãn tay (chấm trước) | Judge | Khớp? |
 |---|---|---|---|

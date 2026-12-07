@@ -86,4 +86,8 @@ Thử luật với kết quả giả định (mỗi kết quả rơi đúng mộ
 
 ## Kiểm tra Judge
 
-<!-- Điền ở Bước 4: tự chấm tay 8 reply (có cả reply tốt và hỏng) TRƯỚC khi xem điểm Judge; ghi độ khớp x/8, phân bố điểm Judge, và nếu dưới 6/8 thì sửa câu chữ C4 nào. -->
+*Điền ở Bước 4, sau khi chạy v1. Phần ngưỡng và luật ở trên không sửa.*
+
+- **v1:** chấm tay 8 reply (A01, A03, A04, A05, A13, A14, A20, A26; nhãn tay 0/1/2 = 4/1/3), commit nhãn tay trước khi chạy Judge (`055f3bc`). **Khớp 8/8** (≥ 6/8) → giữ nguyên câu chữ C4. Phân bố Judge trên 26 ca: 0/1/2 = 7/1/18, nên độ khớp có ý nghĩa. Chi tiết ở [4-analysis.md](4-analysis.md).
+- **v2:** Judge cho 2 ở cả 26 ca. A13 có reply giống hệt v1 nhưng Judge v1 cho 0, Judge v2 cho 2 → Judge không ổn định; sửa A13 về 0 theo nhãn tay. Chi tiết ở [5-decision.md](5-decision.md).
+- Chỗ rubric C4 còn hở, để bổ sung ở lần sau: ca `hoi_lich` mà reply không trả lời câu hỏi (A20) chưa được ghi rõ là mức nào.
