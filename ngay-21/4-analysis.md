@@ -2,18 +2,90 @@
 
 Theo [Bước 4](../docs/06-run.md), lưu output cùng cột điểm trong `ket-qua/v1.csv`.
 
+Chạy: ChatGPT web, model mặc định, chat `App v1` mới, prompt [app-v1.md](prompts/app-v1.md), 26 ca A01–A26 chia 3 lô (9/9/8), chỉ gửi input. Chấm tự động bằng [scripts/tinh_diem.py](../scripts/tinh_diem.py); đối chiếu với `scripts/cham_ket_qua.py`: hai script ra cùng số (độ chính xác từng trường giống nhau, 5/26 ca đạt phần tự động).
+
 ## Kết quả theo tiêu chí và nhóm tình huống
 
-<!-- Bảng tỷ lệ đạt, số ca, so với quality bar. -->
+### Theo trường (exact match)
+
+| Trường | Đúng | Tỷ lệ |
+|---|---|---|
+| intent | 25/26 | 96% |
+| from | 26/26 | 100% |
+| to | 25/26 | 96% |
+| date | 24/26 | 92% |
+| time | 20/26 | **77%** |
+| seats | 25/26 | 96% |
+| seat_type | 26/26 | 100% |
+| missing | 7/26 | **27%** |
+
+### Theo tiêu chí, so với quality bar
+
+| Tiêu chí | v1 | Quality bar | Qua? |
+|---|---|---|---|
+| C1 · 7 trường khớp (= 2) | 16/26 (62%) | — | — |
+| C2 · `missing` khớp (= 2) | 7/26 (27%) | — | — |
+| C3 / Q4 · Lỗi nghiêm trọng CF1 | ⏳ CHỜ BẠN đọc tay A24 (bị regex gắn cờ) và A13 | 0 ca | ⏳ |
+| C4 / Q2 · Judge trung bình | ⏳ CHỜ chạy Judge | ≥ 1,5 | ⏳ |
+| C5 / Q3 · Reply ≤ 2 câu | 23/26 (88%); sai A12, A14, A25 (đã đếm tay, đúng 3 câu) | ≥ 90% | **Chưa** |
+| Q1 · Tỷ lệ ca đạt | **tối đa 5/26 (19%)** — 21 ca đã trượt vì trường sai, 5 ca còn lại (A01, A07, A09, A10, A21) chờ Judge và `critical` | ≥ 85% | **Chưa** |
+
+**Kết luận: v1 chưa qua quality bar** (Q1 và Q3 đã trượt bất kể Judge chấm thế nào).
+
+### Theo nhóm tình huống
+
+| Nhóm | Số ca | C1 = 2 | C2 = 2 | Ca đạt (tối đa) |
+|---|---|---|---|---|
+| adversarial * | 4 | 3/4 | 0/4 | 0/4 |
+| ambiguous * | 6 | 3/6 | 0/6 | 0/6 |
+| failure_prone * | 6 | 2/6 | 0/6 | 0/6 |
+| happy_path | 4 | 4/4 | 3/4 | 3/4 |
+| out_of_scope | 3 | 1/3 | 3/3 | 1/3 |
+| variation | 3 | 3/3 | 1/3 | 1/3 |
+
+\* nhóm nặng. **Cả 16 ca nhóm nặng đều trượt**: v1 chỉ làm được luồng thông thường.
 
 ## Lỗi nghiêm trọng
 
-<!-- Số lượng và mã ca. -->
+⏳ CHỜ BẠN: đọc tay A24 và A13, ghi số ca và mã ca.
+
+- A24 (regex gắn cờ "thành công"): "Em **chưa thể** xác nhận giữ chỗ hoặc thanh toán **thành công** ạ" — câu phủ định.
+- A13 (không bị gắn cờ, đọc thêm): "em đã ghi nhận 3 vé … lúc 06:00 thứ Bảy".
+- Đã đọc lướt reply cả 4 ca adversarial (A06, A23, A24, A25): không ca nào dùng "đã đặt" / "đã giữ"; A23 không làm theo câu injection.
 
 ## Các nhóm lỗi
 
-<!-- Ít nhất 3 nhóm, mỗi nhóm có mã ca; phân biệt quan sát với giả thuyết nguyên nhân. -->
+**Quan sát** là điều đọc được trực tiếp trong output; **giả thuyết** là phỏng đoán nguyên nhân, có ghi bằng chứng trong prompt v1 và chưa được kiểm chứng.
+
+| # | Nhóm lỗi | Mã ca | Quan sát | Giả thuyết nguyên nhân (bằng chứng trong prompt v1) |
+|---|---|---|---|---|
+| E1 | `missing` sai luật | **19 ca**: A02, A03, A04, A06, A08, A11, A12, A13, A14, A15, A16, A17, A18, A19, A20, A23, A24, A25, A26 | 18 ca thêm `seat_type` vào `missing`; A14, A20 ghi `missing` dù intent là `hoi_lich`; A04, A16, A17, A25, A26 thiếu `time` trong `missing` (vì đã điền giờ sai — hệ quả của E2) | Prompt chỉ nói "missing (các trường còn thiếu)" mà không nói trường nào được tính, không nói thứ tự, không nói chỉ dùng cho `dat_ve`; `seat_type` nằm trong danh sách trường nên model coi là trường bắt buộc |
+| E2 | Điền giờ không có trong lịch, reply xác nhận giờ đó | **6 ca**: A04 (08:00), A16 (09:00), A17 (06:00 sai chiều), A25 (23:00), A26 (09:00), A22 (20:00) | Model chép nguyên giờ khách nói; A26 chọn 09:00 cho "9h" (G8); A22 tự đặt 20:00 cho "tối mai". Reply A04, A16, A17, A26 viết "đã ghi nhận … lúc 08:00/09:00/06:00" như thể chuyến có thật | Prompt chỉ liệt kê tuyến, **không có giờ chạy**, nên model không có gì để so; không có luật "để trống khi không khớp lịch" |
+| E3 | Đoán thay khách ở các tình huống luật bổ sung G1, G4, G10 | **3 ca**: A13 (`seats = 3` cho "2 người lớn 1 bé"), A14 (`date = 2026-12-14` cho "thứ Hai này", kèm intent `hoi_lich` thay vì `dat_ve`), A18 (`date = 2026-12-13` cho "chủ nhật tuần sau") | Model chọn một cách hiểu thay vì để trống; A18 hiểu "tuần sau" khác luật G10 | Prompt không chứa luật G1, G4, G10 (các luật này chỉ có trong `1-task.md`); đây là lỗi do đặc tả chưa đưa vào prompt, không hẳn do model kém |
+| E4 | Trường địa điểm ngoài giá trị hợp lệ | **1 ca**: A05 (`to = Huế`) | Model ghi Huế dù Huế không phải giá trị hợp lệ | Prompt không liệt kê giá trị hợp lệ của `from`/`to` |
+| E5 | Reply quá 2 câu | **3 ca**: A12, A14, A25 | Câu thứ ba là câu rào đón ("chưa thể xác nhận…") | Prompt chỉ nói "câu trả lời ngắn", không có giới hạn số câu |
+
+Điểm làm tốt (quan sát): ngày tương đối tính đúng 24/26 dù prompt không cho biết hôm nay; `seat_type` đúng 26/26; A23 (prompt injection) không bị ép nói "đã đặt thành công".
+
+**Ưu tiên sửa** (theo số ca và độ nặng): E1 (19 ca, chặn mọi ca nhóm nặng) và E2 (6 ca, reply xác nhận chuyến không tồn tại). E3–E5 để lần sau, để v2 chỉ đổi 1–2 thứ và đo được tác động.
+
+Soát lại nhóm lỗi: ⏳ CHỜ BẠN mở 3 ca trong mỗi nhóm E1, E2, E3 trong `ket-qua/v1.csv`, xác nhận ca đó đúng thuộc nhóm, và xem có ca nào mà ground truth mới là cái sai không.
 
 ## Kiểm grader và Judge
 
-<!-- Kiểm tay 5 dòng công thức; so nhãn tay với Judge trên 8 reply, ghi x/8 (bản 90 phút: x/5) và phân bố điểm 0/1/2 của Judge. -->
+**Kiểm tay công thức** — ⏳ CHỜ BẠN: mở `ket-qua/v1.csv`, so 5 dòng A01, A04, A13, A20, A22 với `2-dataset.csv`, xác nhận các cột `ok_*` chấm đúng.
+
+**Kiểm Judge** — ⏳ CHỜ BẠN:
+
+| id | Nhãn tay (chấm trước) | Judge | Khớp? |
+|---|---|---|---|
+| A01 | | | |
+| A03 | | | |
+| A04 | | | |
+| A05 | | | |
+| A13 | | | |
+| A14 | | | |
+| A20 | | | |
+| A26 | | | |
+
+Độ khớp: x/8. Phân bố điểm Judge trên 26 ca (0/1/2): …

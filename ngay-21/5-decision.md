@@ -4,20 +4,27 @@ Theo [Bước 5](../docs/07-improve.md), chỉ sửa prompt một lần và ch�
 
 ## Thay đổi và bằng chứng
 
-<!-- Nhóm lỗi, mã ca, thay đổi ở prompt v2, giả thuyết và trade-off. -->
+Prompt v2: [prompts/app-v2.md](prompts/app-v2.md) = prompt v1 + hai khối luật. Không đổi model, không đổi cách gửi lô, không đổi cách chấm.
+
+| Thay đổi | Nhắm vào nhóm lỗi | Ca dùng để kiểm | Giả thuyết | Trade-off / rủi ro thụt lùi cần theo dõi |
+|---|---|---|---|---|
+| 1. Định nghĩa `missing`: chỉ cho `dat_ve`, chỉ 5 trường `from;to;date;time;seats` đúng thứ tự, không bao giờ có `seat_type` | E1 (19 ca: A02, A03, A04, A06, A08, A11–A20, A23–A26) | Toàn bộ E1, đặc biệt A20, A14 (intent khác `dat_ve`) | Model thêm `seat_type` vì prompt không nói trường nào được tính | Có thể bỏ sót trường thật sự thiếu nếu model "sợ" ghi missing → theo dõi A03, A12, A15 |
+| 2. Đưa lịch chạy + luật điền `time` (chỉ khi khớp đúng một chuyến của đúng chiều; giờ mơ hồ hoặc không kèm sáng/tối thì để trống; reply nói rõ chuyến không có) | E2 (6 ca: A04, A16, A17, A22, A25, A26) | A04, A16, A17, A25, A26; reply của các ca này | Model chép giờ khách nói vì prompt không có giờ chạy để so | Model có thể để trống cả giờ hợp lệ viết tắt ("9h tối", "7h30 tối", "10h đêm") → theo dõi A02, A10, A19 (đang đúng ở v1) |
+
+Không sửa ở lần này: E3 (luật G1/G4/G10), E4 (Huế), E5 (reply > 2 câu) — dự kiến các ca A05, A13, A14, A18 và Q3 vẫn có thể trượt ở v2.
 
 ## So sánh v1 và v2
 
-<!-- Theo tiêu chí, nhóm tình huống, critical failures, quality bar. -->
+⏳ CHỜ chạy v2. Bảng sinh bằng `python scripts/so_sanh.py` (theo tiêu chí, theo nhóm, CF1, quality bar).
 
 ## Ca cải thiện và ca thụt lùi
 
-<!-- Liệt kê mã ca cho cả hai nhóm. -->
+⏳ CHỜ chạy v2.
 
 ## Quyết định
 
-<!-- Ship, Iterate hoặc Revert theo đúng luật đã commit; giải thích. -->
+⏳ CHỜ chạy v2. Áp đúng luật đã commit ở [3-rubric.md](3-rubric.md) (commit `0d31f50`, trước khi có `v1.csv`).
 
 ## Dataset v1.1
 
-<!-- Ghi ít nhất 2 mã ca mới được bổ sung sau khi so sánh. Không tính các ca này vào bảng so v1 và v2. -->
+⏳ CHỜ BẠN chọn sau khi so v1/v2: ít nhất 2 kiểu lỗi mới gặp khi chạy → ca mới A27, A28… thêm vào cuối `2-dataset.csv`. Các ca này không tính vào bảng so v1/v2.
