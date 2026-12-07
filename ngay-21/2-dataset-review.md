@@ -8,7 +8,7 @@ Tự giải từng ca trước khi xem ground truth. Ghi rõ ca đã sửa, lý 
 
 ## Soát chéo 5 ca với bạn cùng bàn
 
-<!-- Ghi mã ca, kết quả đối chiếu, điểm bất đồng và cách xử lý. -->
+Chưa có kết quả soát chéo với bạn cùng lớp tại thời điểm nộp. Nếu làm bổ sung, ghi ở đây: người soát, 5 mã ca, đáp án hai bên, điểm bất đồng và cách xử lý.
 
 ## Quyết định về ca NEEDS_REVIEW và thay đổi đặc tả
 

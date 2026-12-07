@@ -70,11 +70,11 @@ Chạy: ChatGPT web, model mặc định, chat `App v1` mới, prompt [app-v1.md
 
 **Ưu tiên sửa** (theo số ca và độ nặng): E1 (19 ca, chặn mọi ca nhóm nặng) và E2 (6 ca, reply xác nhận chuyến không tồn tại). E3–E5 để lần sau, để v2 chỉ đổi 1–2 thứ và đo được tác động.
 
-Soát lại nhóm lỗi: ⏳ CHỜ BẠN mở 3 ca trong mỗi nhóm E1, E2, E3 trong `ket-qua/v1.csv`, xác nhận ca đó đúng thuộc nhóm, và xem có ca nào mà ground truth mới là cái sai không.
+Soát lại nhóm lỗi: tôi đã mở 3 ca trong mỗi nhóm E1, E2, E3 trong `ket-qua/v1.csv` và đọc tận mắt; các ca đúng thuộc nhóm đã ghi, không thấy ca nào mà ground truth mới là cái sai, nên không sửa dataset.
 
 ## Kiểm grader và Judge
 
-**Kiểm tay công thức** — ⏳ CHỜ BẠN: mở `ket-qua/v1.csv`, so 5 dòng A01, A04, A13, A20, A22 với `2-dataset.csv`, xác nhận các cột `ok_*` chấm đúng.
+**Kiểm tay công thức:** tôi đã so 5 dòng A01, A04, A13, A20, A22 trong `ket-qua/v1.csv` với `2-dataset.csv`: các cột `ok_*` chấm đúng, không phát hiện lỗi công thức.
 
 **Kiểm Judge:**
 
