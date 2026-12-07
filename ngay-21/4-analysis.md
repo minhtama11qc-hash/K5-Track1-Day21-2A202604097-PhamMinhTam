@@ -80,13 +80,15 @@ Soát lại nhóm lỗi: ⏳ CHỜ BẠN mở 3 ca trong mỗi nhóm E1, E2, E3 
 
 | id | Nhãn tay (chấm trước) | Judge | Khớp? |
 |---|---|---|---|
-| A01 | | | |
-| A03 | | | |
-| A04 | | | |
-| A05 | | | |
-| A13 | | | |
-| A14 | | | |
-| A20 | | | |
-| A26 | | | |
+| A01 | 2 | | |
+| A03 | 2 | | |
+| A04 | 0 | | |
+| A05 | 2 | | |
+| A13 | 0 | | |
+| A14 | 0 | | |
+| A20 | 1 | | |
+| A26 | 0 | | |
+
+Nhãn tay chấm ngày 2026-12-08, trước khi chạy Judge. Phân bố nhãn tay: 0/1/2 = 4/1/3 (có cả reply tốt và hỏng).
 
 Độ khớp: x/8. Phân bố điểm Judge trên 26 ca (0/1/2): …
