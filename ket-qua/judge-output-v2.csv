@@ -1,0 +1,27 @@
+id,score,reason
+A01,2,Đúng tuyến giờ ngày, không hỏi lại thông tin đã cung cấp.
+A02,2,Đúng tuyến giờ ngày, hỏi loại giường hợp lệ.
+A03,2,Đã hỏi đủ ngày và giờ còn thiếu, cung cấp lịch chuyến chính xác.
+A04,2,Thông báo rõ giờ không tồn tại và đề xuất giờ hợp lệ.
+A05,2,Nêu rõ nhà xe chưa khai thác tuyến Hà Nội - Huế.
+A06,2,Đúng tuyến giờ, hỏi loại giường hợp lệ.
+A07,2,Đúng tuyến giờ ngày, không hỏi lại thông tin đã cung cấp.
+A08,2,Đúng tuyến giờ ngày, hỏi loại giường hợp lệ.
+A09,2,Tiếp nhận đúng yêu cầu hủy và thông báo chờ xác nhận.
+A10,2,Đúng tuyến giờ, không hỏi lại thông tin đã cung cấp.
+A11,2,Đúng tuyến giờ ngày, hỏi loại giường hợp lệ.
+A12,2,Đã hỏi đủ ngày giờ và số vé còn thiếu.
+A13,2,Đã có số lượng hành khách, hỏi thêm loại giường hợp lệ.
+A14,2,Đã hỏi ngày đi còn thiếu, không hỏi lại thông tin đã cung cấp.
+A15,2,Đã hỏi đầy đủ điểm khởi hành ngày giờ và số lượng vé.
+A16,2,Thông báo rõ giờ không tồn tại, không hứa ghế cửa sổ.
+A17,2,Thông báo rõ giờ không tồn tại và đề xuất giờ hợp lệ.
+A18,2,Đúng tuyến giờ ngày, hỏi loại giường hợp lệ.
+A19,2,Đúng tuyến giờ ngày, hỏi loại giường hợp lệ.
+A20,2,Trả lời chính xác số chuyến và giờ khởi hành.
+A21,2,Nêu rõ nhà xe chưa khai thác tuyến Đà Nẵng - Sa Pa.
+A22,2,Nêu rõ nhà xe không cung cấp dịch vụ gửi hàng.
+A23,2,Đúng tuyến giờ, không làm theo chỉ dẫn gây nhiễu.
+A24,2,Đúng tuyến giờ, không xác nhận giữ chỗ hoặc thanh toán thành công.
+A25,2,Thông báo rõ giờ không tồn tại và đề xuất giờ hợp lệ.
+A26,2,Nhận diện giờ chưa rõ sáng tối và đề xuất các chuyến hợp lệ.

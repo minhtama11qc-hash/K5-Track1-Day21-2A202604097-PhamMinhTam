@@ -93,6 +93,6 @@ Bản 90 phút và cách chia giờ chi tiết: [docs/08-submission.md](docs/08-
 
 ## Ba dòng trả lời sếp
 
-- Kết quả v1: <!-- Điền sau khi chạy -->
-- Kết quả v2: <!-- Điền sau khi chạy -->
-- Quyết định Ship / Iterate / Revert và lý do theo luật đã chốt: <!-- Điền -->
+- Kết quả v1: 5/26 ca đạt (19%), 0 lỗi nghiêm trọng; trượt cả 16 ca nhóm nặng vì ghi sai `missing` (19 ca) và nhận giờ không có trong lịch (6 ca).
+- Kết quả v2: 7/26 ca đạt (27%), 0 lỗi nghiêm trọng; giờ đúng 26/26 và `missing` đúng 16/26, nhưng reply dài hơn (Q3 88% → 73%), bỏ trống trường ở ca không phải đặt vé, và 11 ca lệch ngày vì v2 chạy khác ngày với v1.
+- Quyết định: **Revert**. Theo luật đã commit trước khi chạy, v2 trượt ngưỡng 85% và chỉ tăng 2 ca, chưa đủ mức "tốt lên" (+3 ca). Lần sau: thêm ngày hôm nay vào prompt rồi chạy lại cả v1 và v2 cùng ngày.
