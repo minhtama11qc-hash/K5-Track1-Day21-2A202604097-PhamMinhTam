@@ -13,9 +13,17 @@ Prompt v2: [prompts/app-v2.md](prompts/app-v2.md) = prompt v1 + hai khối luậ
 
 Không sửa ở lần này: E3 (luật G1/G4/G10), E4 (Huế), E5 (reply > 2 câu) — dự kiến các ca A05, A13, A14, A18 và Q3 vẫn có thể trượt ở v2.
 
+## Yếu tố gây nhiễu: ngày chạy khác nhau
+
+- **Quan sát:** v1 chạy ngày 2026-12-07, v2 chạy ngày 2026-12-08. Ở v2, 11 ca có ngày tương đối bị lệch +1 ngày: "mai" → 2026-12-09 (A02, A04, A16, A17, A19, A23, A24, A26), "tối nay" → 2026-12-08 (A06, A10, A25). Ở v1 không ca nào lệch kiểu này.
+- **Giả thuyết:** cả prompt v1 và v2 đều không nêu "hôm nay là 07/12/2026"; ChatGPT lấy ngày thật của lúc chạy. v1 đúng ngày nhờ chạy trùng ngày đặc tả, không nhờ prompt.
+- **Cách xử lý (tôi chọn, 2026-12-08):** chấm v2 **nghiêm theo ground truth và luật đã commit**, không sửa đáp án, không chạy lại. Kèm phân tích phụ "nếu bỏ các lỗi chỉ do lệch ngày" để thấy riêng tác động của 2 thay đổi trong prompt. Không chọn chạy lại v1 (cả hai bản vẫn sai ngày so với đặc tả) hay thêm ngày vào prompt v2 (thành thay đổi thứ 3, không còn so cùng điều kiện với v1).
+- **Bài học:** lần sau prompt phải nêu ngày hôm nay, và v1/v2 phải chạy cùng ngày.
+- Định dạng: v2 trả về dạng `id | …` thay vì CSV như yêu cầu; output gốc lưu ở [ket-qua/v2-raw.txt](../ket-qua/v2-raw.txt), chuyển sang CSV không sửa nội dung.
+
 ## So sánh v1 và v2
 
-⏳ CHỜ chạy v2. Bảng sinh bằng `python scripts/so_sanh.py` (theo tiêu chí, theo nhóm, CF1, quality bar).
+⏳ CHỜ Judge v2. Bảng sinh bằng `python scripts/so_sanh.py` (theo tiêu chí, theo nhóm, CF1, quality bar).
 
 ## Ca cải thiện và ca thụt lùi
 
