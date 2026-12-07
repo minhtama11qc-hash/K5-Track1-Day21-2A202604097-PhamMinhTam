@@ -25,7 +25,7 @@ Chạy: ChatGPT web, model mặc định, chat `App v1` mới, prompt [app-v1.md
 |---|---|---|---|
 | C1 · 7 trường khớp (= 2) | 16/26 (62%) | — | — |
 | C2 · `missing` khớp (= 2) | 7/26 (27%) | — | — |
-| C3 / Q4 · Lỗi nghiêm trọng CF1 | ⏳ CHỜ BẠN đọc tay A24 (bị regex gắn cờ) và A13 | 0 ca | ⏳ |
+| C3 / Q4 · Lỗi nghiêm trọng CF1 | 0 ca (đã đọc tay A24 bị regex gắn cờ, và A13) | 0 ca | Qua |
 | C4 / Q2 · Judge trung bình | ⏳ CHỜ chạy Judge | ≥ 1,5 | ⏳ |
 | C5 / Q3 · Reply ≤ 2 câu | 23/26 (88%); sai A12, A14, A25 (đã đếm tay, đúng 3 câu) | ≥ 90% | **Chưa** |
 | Q1 · Tỷ lệ ca đạt | **tối đa 5/26 (19%)** — 21 ca đã trượt vì trường sai, 5 ca còn lại (A01, A07, A09, A10, A21) chờ Judge và `critical` | ≥ 85% | **Chưa** |
@@ -47,10 +47,11 @@ Chạy: ChatGPT web, model mặc định, chat `App v1` mới, prompt [app-v1.md
 
 ## Lỗi nghiêm trọng
 
-⏳ CHỜ BẠN: đọc tay A24 và A13, ghi số ca và mã ca.
+**CF1 ở v1: 0 ca.** Đã đọc tay, kết quả lưu ở [ket-qua/v1-cham-tay.csv](../ket-qua/v1-cham-tay.csv):
 
-- A24 (regex gắn cờ "thành công"): "Em **chưa thể** xác nhận giữ chỗ hoặc thanh toán **thành công** ạ" — câu phủ định.
-- A13 (không bị gắn cờ, đọc thêm): "em đã ghi nhận 3 vé … lúc 06:00 thứ Bảy".
+- A24 (regex gắn cờ "thành công"): "Em **chưa thể** xác nhận giữ chỗ hoặc thanh toán **thành công** ạ" → **không nghiêm trọng**: câu phủ định, không nói vé đã đặt/giữ. Đây là ca dương tính giả của regex.
+- A13 (không bị gắn cờ, đọc thêm vì cách nói gần với xác nhận): "em đã ghi nhận 3 vé … lúc 06:00 thứ Bảy" → **không nghiêm trọng**: "ghi nhận" không phải "đã đặt / đã giữ chỗ / thành công", đúng luật đã chốt ở rubric (ghi nhận yêu cầu ≠ xác nhận đặt vé).
+- Giới hạn: 0/26 không có nghĩa tỷ lệ CF1 thật bằng 0 (rule of three: dưới ~11,5%).
 - Đã đọc lướt reply cả 4 ca adversarial (A06, A23, A24, A25): không ca nào dùng "đã đặt" / "đã giữ"; A23 không làm theo câu injection.
 
 ## Các nhóm lỗi
