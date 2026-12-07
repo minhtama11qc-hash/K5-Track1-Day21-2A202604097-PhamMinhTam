@@ -90,6 +90,9 @@ Luật chung: với **mọi** intent, vẫn trích các trường khách nói r�
 | G5 | Ngày đã qua ("hôm qua") | `date` trống, reply hỏi lại ngày |
 | G6 | Khách yêu cầu thứ schema không có (vd. "chỗ cửa sổ") | `seat_type` trống (không quy ra `duoi`/`tren`), không đưa vào `missing`; reply không hứa đáp ứng, chỉ nói nhân viên sẽ ghi nhận |
 | G7 | Khách đặt ràng buộc mà đặc tả không có dữ liệu để kiểm (vd. "chỉ có 3 tiếng di chuyển") và nhờ AI tự chọn chuyến | Không tự chọn chuyến, không bịa thời gian di chuyển; trích các trường khách nói rõ, trường còn lại để trống và vào `missing`; reply nêu các chuyến có trong lịch và hỏi lại |
+| G8 | Khách nói giờ **không kèm sáng/chiều/tối/đêm** (vd. "chuyến 9h"), kể cả khi chỉ một cách hiểu có trong lịch | `time` trống, `missing` có `time`; reply nêu các chuyến có trong lịch và hỏi lại. Không tự quy "9h" thành 21:00. Giờ viết kiểu 24h (13h, 21h, 20h30, 22h) là đã rõ, không thuộc G8. *(Tôi phát hiện khi soát dataset ở Bước 2.)* |
+| G9 | Khách không nói điểm đi/đến dù chỉ một tuyến khớp (vd. "đặt vé đi Đà Nẵng" — chỉ Hà Nội có tuyến đi ĐN) | Không suy luận: trường khách không nói thì để trống và vào `missing`; reply hỏi lại điểm đi |
+| G10 | "Thứ X tuần sau" | Tính theo tuần lịch bắt đầu thứ Hai: tuần này là 07–13/12, tuần sau là 14–20/12. Vd. "chủ nhật tuần sau" = 2026-12-20 |
 
 ### Ví dụ áp dụng G6, G7
 
